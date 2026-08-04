@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Color Chain Rush</title>
+    <meta name="description" content="Privacy Policy for Color Chain Rush. Learn how the game handles information on your device.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06080f;
+            --panel: #0c1220;
+            --ink: #e8eef8;
+            --muted: #8a97b0;
+            --laser: #00e8ff;
+            --node-r: #ff4d6d;
+            --node-y: #ffd24d;
+            --line: rgba(0, 232, 255, 0.16);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 50% 30% at 10% 0%, rgba(255, 77, 109, 0.1), transparent 55%),
+                radial-gradient(ellipse 40% 25% at 90% 5%, rgba(0, 232, 255, 0.1), transparent 50%),
+                linear-gradient(180deg, #06080f, #080d18 40%, #06080f);
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+        }
+
+        .top {
+            border-bottom: 1px solid var(--line);
+            padding: 40px 24px 32px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0, 232, 255, 0.05), transparent);
+        }
+
+        .back {
+            display: inline-block;
+            font-family: Orbitron, sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--laser);
+            text-decoration: none;
+            margin-bottom: 18px;
+        }
+
+        .back:hover { text-decoration: underline; }
+
+        .top h1 {
+            font-family: Orbitron, sans-serif;
+            font-size: clamp(1.4rem, 4vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, var(--laser), #7adfff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .top .game {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .layout {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 36px 24px 72px;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .chip {
+            font-family: Orbitron, sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            color: var(--laser);
+            background: rgba(0, 232, 255, 0.04);
+        }
+
+        .summary {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--laser);
+            padding: 22px 24px;
+            margin-bottom: 36px;
+        }
+
+        .summary strong {
+            display: block;
+            font-family: Orbitron, sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--laser);
+            margin-bottom: 10px;
+        }
+
+        .summary p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .block {
+            margin-bottom: 32px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(0, 232, 255, 0.08);
+        }
+
+        .block:last-of-type {
+            border-bottom: none;
+        }
+
+        .block h2 {
+            font-family: Orbitron, sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .block h2 span {
+            color: var(--node-r);
+            font-size: 0.75rem;
+        }
+
+        .block p,
+        .block li {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .block p { margin-bottom: 12px; }
+
+        .block ul {
+            margin: 8px 0 8px 1.2rem;
+        }
+
+        .block li {
+            margin: 8px 0;
+            padding-left: 4px;
+        }
+
+        .block li::marker {
+            color: var(--node-y);
+        }
+
+        a {
+            color: var(--laser);
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+
+        .note {
+            background: rgba(255, 77, 109, 0.06);
+            border: 1px solid rgba(255, 77, 109, 0.25);
+            padding: 16px 18px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 20px 48px;
+            border-top: 1px solid var(--line);
+            color: #5a6780;
+            font-size: 0.82rem;
+        }
+
+        footer a {
+            margin: 0 12px;
+        }
+
+        footer .links { margin-bottom: 12px; }
+
+        @media (max-width: 600px) {
+            .layout { padding: 28px 16px 56px; }
+            .summary { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="top">
+        <a class="back" href="index.html">&larr; Color Chain Rush</a>
+        <h1>Privacy Policy</h1>
+        <p class="game">For the Color Chain Rush mobile game</p>
+    </header>
+
+    <main class="layout">
+        <div class="meta">
+            <span class="chip">Effective: August 4, 2026</span>
+            <span class="chip">Product: Color Chain Rush</span>
+            <span class="chip">Platform: iOS / iPadOS</span>
+        </div>
+
+        <aside class="summary">
+            <strong>At a glance</strong>
+            <p>Color Chain Rush is designed so that core gameplay — levels, lives, colour connections, and laser timing — runs on your device. According to the App Store privacy label for this title, the developer does not collect data from the app. This page explains what that means in practice, how local progress works, and how advertising or platform services may still appear on your device.</p>
+        </aside>
+
+        <section class="block">
+            <h2><span>01</span> Who this policy covers</h2>
+            <p>This Privacy Policy applies to the mobile game <strong>Color Chain Rush</strong> (the “Game”) available on the Apple App Store. References to “we,” “us,” or “the Game” mean the Color Chain Rush product and its publisher as listed on the App Store.</p>
+            <p>This document is specific to Color Chain Rush’s puzzle-and-laser gameplay product. It is not a general website policy and does not cover unrelated apps or services.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>02</span> Data collection stance</h2>
+            <p>The App Store privacy nutrition label for Color Chain Rush states that the developer <strong>does not collect data</strong> from the app. In line with that disclosure:</p>
+            <ul>
+                <li>We do not ask you to create an account or profile to play.</li>
+                <li>We do not request your name, postal address, or government ID to access levels.</li>
+                <li>We do not operate a Color Chain Rush cloud account that stores your play history on our servers as a condition of clearing the twenty-level campaign.</li>
+            </ul>
+            <p>Level progress, coins earned through play, and similar session state are intended to remain on your device unless Apple or your device settings move or back up app data through system features you control.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>03</span> Information that may exist on your device</h2>
+            <p>Even when the developer does not collect data, the Game and your device may still process information locally so the experience works:</p>
+            <ul>
+                <li><strong>Gameplay state</strong> — cleared levels, remaining lives within a run, coin balance, and unlock status for locked nodes during a session.</li>
+                <li><strong>Device settings</strong> — OS version, screen metrics, and performance characteristics that iOS uses to run any app.</li>
+                <li><strong>Optional system backups</strong> — if you enable iCloud or device backups, Apple may store app sandbox data under Apple’s terms, which are separate from this policy.</li>
+            </ul>
+        </section>
+
+        <section class="block">
+            <h2><span>04</span> Advertising</h2>
+            <p>Color Chain Rush is listed as containing advertising on the App Store. Ads, if shown, may be delivered by Apple’s advertising frameworks or other ad partners integrated into the build.</p>
+            <p>Those partners may process device or ad identifiers under their own policies — for example to measure impressions or limit frequency — even when the Game’s App Store label indicates that the developer itself does not collect data. We do not sell your personal information.</p>
+            <div class="note">
+                You can limit ad tracking and related options in iOS Settings (for example, Privacy &amp; Security → Tracking / Apple Advertising). Availability of controls depends on your OS version.
+            </div>
+        </section>
+
+        <section class="block">
+            <h2><span>05</span> Why any processing happens</h2>
+            <p>Where information is processed at all in connection with Color Chain Rush, the purposes are limited to:</p>
+            <ul>
+                <li>Running colour-chain matching, laser timing, locks, lives, and level progression on your device</li>
+                <li>Remembering which of the twenty levels you have cleared</li>
+                <li>Supporting optional skip-level coins earned in play</li>
+                <li>Displaying advertisements where the build includes them</li>
+                <li>Meeting App Store, legal, or safety requirements when applicable</li>
+            </ul>
+        </section>
+
+        <section class="block">
+            <h2><span>06</span> Sharing</h2>
+            <p>We do not sell, rent, or trade lists of Color Chain Rush players. Aggregated or technical information may be handled by infrastructure or advertising providers solely to operate ads or platform features, subject to those providers’ policies and Apple’s rules.</p>
+            <p>We may disclose information if required by law, court order, or to protect the integrity of the Game against fraud or abuse.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>07</span> Retention</h2>
+            <p>Because primary progress is stored on device, retention is largely under your control: deleting the app typically removes local Game data unless restored from a backup. We do not maintain a separate Color Chain Rush player database described as collecting personal data in the App Store label.</p>
+            <p>Ad or platform logs held by third parties, if any, follow those parties’ retention schedules.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>08</span> Children</h2>
+            <p>Color Chain Rush carries an Age Rating of 4+ on the App Store. We do not knowingly collect personal information from children. If you believe a child has provided personal data to us through a channel we control, contact us via the App Store listing so we can review and delete it where applicable.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>09</span> Your choices and rights</h2>
+            <p>Depending on where you live, you may have rights to access, correct, delete, or restrict certain personal data, or to object to particular processing. Because Color Chain Rush’s App Store label indicates no developer data collection, many requests will relate to local device data (which you can clear by removing the app) or to advertising / Apple settings.</p>
+            <p>For privacy requests related to the Game, use the developer contact options on the Color Chain Rush App Store page.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>10</span> International users</h2>
+            <p>The Game is distributed worldwide through Apple. If you play outside the region where the publisher is based, any limited processing by Apple or ad partners may involve transfers governed by those companies’ terms and applicable law.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>11</span> Changes</h2>
+            <p>We may update this Privacy Policy when Color Chain Rush’s features, App Store disclosures, or legal requirements change. The “Effective” date at the top of this page will be revised when that happens. Continued use of the Game after an update means you should review the new text.</p>
+        </section>
+
+        <section class="block">
+            <h2><span>12</span> Contact</h2>
+            <p>For privacy questions about Color Chain Rush, reach the publisher through the official App Store product page for Color Chain Rush (support / developer contact links provided by Apple).</p>
+            <p><a href="https://apps.apple.com/us/app/color-chain-rush/id6789093132?uo=4">Open Color Chain Rush on the App Store</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="https://apps.apple.com/us/app/color-chain-rush/id6789093132?uo=4">App Store</a>
+        </div>
+        <p>&copy; 2026 Color Chain Rush. All rights reserved.</p>
+    </footer>
+</div>
+</body>
+</html>

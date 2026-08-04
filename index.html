@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Chain Rush — Connect. Unlock. Survive.</title>
+    <meta name="description" content="Connect matching colours before the laser reaches them. Locked nodes, four colours, twenty escalating levels. Download Color Chain Rush on the App Store.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06080f;
+            --bg-panel: #0c1220;
+            --ink: #e8eef8;
+            --muted: #8a97b0;
+            --laser: #00e8ff;
+            --node-r: #ff4d6d;
+            --node-g: #3dff9a;
+            --node-b: #4d7cff;
+            --node-y: #ffd24d;
+            --line: rgba(0, 232, 255, 0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        .laser-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 20% 10%, rgba(255, 77, 109, 0.12), transparent 60%),
+                radial-gradient(ellipse 50% 35% at 85% 20%, rgba(77, 124, 255, 0.14), transparent 55%),
+                radial-gradient(ellipse 45% 40% at 50% 90%, rgba(0, 232, 255, 0.08), transparent 50%),
+                linear-gradient(180deg, #06080f 0%, #0a1020 50%, #06080f 100%);
+        }
+
+        .laser-scan {
+            position: fixed;
+            left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--laser), transparent);
+            box-shadow: 0 0 24px 4px rgba(0, 232, 255, 0.45);
+            animation: scan 5.5s linear infinite;
+            z-index: 1;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: -2%; }
+            100% { top: 102%; }
+        }
+
+        .grid-dots {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(0, 232, 255, 0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
+            z-index: 0;
+            pointer-events: none;
+            mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 80%);
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 2;
+        }
+
+        header.hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 72px 24px 64px;
+            position: relative;
+        }
+
+        .nodes-row {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 28px;
+            animation: float 3.2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .node {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            box-shadow: 0 0 16px currentColor;
+            position: relative;
+        }
+
+        .node::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+        }
+
+        .node.r { background: var(--node-r); color: var(--node-r); }
+        .node.g { background: var(--node-g); color: var(--node-g); animation-delay: 0.2s; }
+        .node.b { background: var(--node-b); color: var(--node-b); }
+        .node.y { background: var(--node-y); color: var(--node-y); }
+
+        .node.lock {
+            border: 2px solid rgba(255,255,255,0.7);
+            box-shadow: 0 0 12px currentColor, inset 0 0 0 3px rgba(0,0,0,0.35);
+        }
+
+        .app-icon {
+            width: 112px;
+            height: 112px;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            box-shadow:
+                0 0 0 2px rgba(0, 232, 255, 0.35),
+                0 12px 40px rgba(0, 232, 255, 0.2);
+            object-fit: cover;
+        }
+
+        .brand {
+            font-family: Orbitron, sans-serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 6vw, 3.4rem);
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            margin-bottom: 14px;
+            background: linear-gradient(100deg, var(--node-r), var(--node-y), var(--laser), var(--node-b));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: hueShift 6s linear infinite;
+        }
+
+        @keyframes hueShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .tagline {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto 12px;
+            line-height: 1.55;
+        }
+
+        .motto {
+            font-family: Orbitron, sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--laser);
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #00c8e0, #0088ff);
+            color: #041018;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 15px 34px;
+            border-radius: 4px;
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+            box-shadow: 0 0 28px rgba(0, 232, 255, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 232, 255, 0.55);
+        }
+
+        section {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 64px 24px;
+        }
+
+        .section-label {
+            font-family: Orbitron, sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--laser);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: Orbitron, sans-serif;
+            font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+            text-align: center;
+            margin-bottom: 36px;
+            font-weight: 700;
+        }
+
+        .feature-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .feat {
+            background: linear-gradient(160deg, rgba(12, 18, 32, 0.95), rgba(8, 14, 28, 0.9));
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--accent, var(--laser));
+            padding: 26px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feat:nth-child(1) { --accent: var(--node-r); }
+        .feat:nth-child(2) { --accent: var(--node-y); }
+        .feat:nth-child(3) { --accent: var(--node-g); }
+        .feat:nth-child(4) { --accent: var(--node-b); }
+        .feat:nth-child(5) { --accent: var(--laser); }
+        .feat:nth-child(6) { --accent: var(--node-r); }
+
+        .feat h3 {
+            font-family: Orbitron, sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.04em;
+        }
+
+        .feat p {
+            color: var(--muted);
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        .play-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--line);
+            padding: 36px 32px;
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .play-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 12%; right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--laser), transparent);
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 16px;
+            margin-bottom: 22px;
+            align-items: start;
+        }
+
+        .step:last-child { margin-bottom: 0; }
+
+        .step-idx {
+            font-family: Orbitron, sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--laser);
+            line-height: 1.4;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+
+        .about-block {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-block p {
+            color: var(--muted);
+            font-size: 1.02rem;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 720px;
+            margin: 40px auto 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 18px 10px;
+            border: 1px solid var(--line);
+            background: rgba(0, 232, 255, 0.03);
+        }
+
+        .stat .num {
+            font-family: Orbitron, sans-serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat .lbl {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+        }
+
+        .info-cell {
+            text-align: center;
+            padding: 20px 12px;
+            border-bottom: 2px solid var(--line);
+        }
+
+        .info-cell .k {
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .info-cell .v {
+            font-family: Orbitron, sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .cta-banner {
+            text-align: center;
+            padding: 72px 24px;
+            background:
+                linear-gradient(180deg, transparent, rgba(0, 232, 255, 0.06), transparent);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .cta-banner h2 {
+            margin-bottom: 12px;
+        }
+
+        .cta-banner p {
+            color: var(--muted);
+            margin-bottom: 28px;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 48px;
+            color: #5a6780;
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--laser);
+            text-decoration: none;
+            margin: 0 14px;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        .footer-nav { margin-bottom: 14px; }
+
+        @media (max-width: 640px) {
+            header.hero { min-height: auto; padding: 56px 18px 48px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .play-panel { padding: 28px 18px; }
+            .cta { font-size: 0.95rem; padding: 14px 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="laser-bg"></div>
+    <div class="grid-dots"></div>
+    <div class="laser-scan" aria-hidden="true"></div>
+
+    <div class="wrap">
+        <header class="hero">
+            <div class="nodes-row" aria-hidden="true">
+                <span class="node r"></span>
+                <span class="node g lock"></span>
+                <span class="node b"></span>
+                <span class="node y"></span>
+            </div>
+            <img class="app-icon" src="assets/app-icon.jpg" width="112" height="112" alt="Color Chain Rush app icon">
+            <h1 class="brand">Color Chain Rush</h1>
+            <p class="tagline">A laser sweeps the grid. Connect matching colours before it reaches them — unlock locked nodes, or lose a life.</p>
+            <p class="motto">Connect · Unlock · Survive</p>
+            <a class="cta" href="https://apps.apple.com/us/app/color-chain-rush/id6789093132?uo=4">Download on the App Store</a>
+        </header>
+
+        <section>
+            <p class="section-label">Core Systems</p>
+            <h2>Built for Pressure</h2>
+            <div class="feature-strip">
+                <article class="feat">
+                    <h3>Laser Sweep</h3>
+                    <p>A beam moves down the board without pause. Every unconnected node it hits costs a life — three lives stand between you and failure.</p>
+                </article>
+                <article class="feat">
+                    <h3>Colour Chains</h3>
+                    <p>Drag to link matching nodes across the grid. Four colours, rising spawn rates, and less time to think as levels escalate.</p>
+                </article>
+                <article class="feat">
+                    <h3>Locked Nodes</h3>
+                    <p>Some nodes need two interactions: tap to unlock, then connect. The laser keeps moving while you decide what to save.</p>
+                </article>
+                <article class="feat">
+                    <h3>Twenty Levels</h3>
+                    <p>From two colours and a slow beam to packed boards, stacked locks, and only two starting lives. Cleared levels stay cleared.</p>
+                </article>
+                <article class="feat">
+                    <h3>Partner Rescue</h3>
+                    <p>Lose a match and the system can spawn a replacement below the laser — one last chance before the next sweep.</p>
+                </article>
+                <article class="feat">
+                    <h3>Coins to Skip</h3>
+                    <p>Earn coins through play to skip a level when you need to. No forced paywalls and no hidden content behind the campaign.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <p class="section-label">Gameplay</p>
+            <h2>How to Play</h2>
+            <div class="play-panel">
+                <div class="step">
+                    <div class="step-idx">01</div>
+                    <p>Read the coloured grid. Matching nodes must be connected before the laser line reaches their row.</p>
+                </div>
+                <div class="step">
+                    <div class="step-idx">02</div>
+                    <p>Drag between same-colour nodes to clear them. Missed nodes hit by the beam remove a life.</p>
+                </div>
+                <div class="step">
+                    <div class="step-idx">03</div>
+                    <p>When a lock appears, tap once to break it, then connect. Choose which lock to open while the beam closes in.</p>
+                </div>
+                <div class="step">
+                    <div class="step-idx">04</div>
+                    <p>Clear all twenty levels under rising pressure. Progress is saved permanently after every clear.</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat"><span class="num">20</span><span class="lbl">Levels</span></div>
+                <div class="stat"><span class="num">4</span><span class="lbl">Colours</span></div>
+                <div class="stat"><span class="num">3</span><span class="lbl">Lives</span></div>
+                <div class="stat"><span class="num">1</span><span class="lbl">Laser</span></div>
+            </div>
+        </section>
+
+        <section>
+            <p class="section-label">Overview</p>
+            <h2>About Color Chain Rush</h2>
+            <div class="about-block">
+                <p>Color Chain Rush is a timed colour-matching puzzle built around a single idea: the laser never waits. There are no idle loops or merge padding — every second asks how fast you can read the board, which lock to break first, and what you are willing to lose.</p>
+                <p>Early stages teach the rhythm. Mid and late stages stack four colours, faster sweeps, and locked nodes until every pass is a forced choice. Connect before it reaches you.</p>
+            </div>
+        </section>
+
+        <section>
+            <p class="section-label">Details</p>
+            <h2>App Information</h2>
+            <div class="info-row">
+                <div class="info-cell"><div class="k">Category</div><div class="v">Puzzle</div></div>
+                <div class="info-cell"><div class="k">Price</div><div class="v">Free</div></div>
+                <div class="info-cell"><div class="k">Requires</div><div class="v">iOS 15.0+</div></div>
+                <div class="info-cell"><div class="k">Size</div><div class="v">111.1 MB</div></div>
+                <div class="info-cell"><div class="k">Age</div><div class="v">4+</div></div>
+                <div class="info-cell"><div class="k">Language</div><div class="v">English</div></div>
+            </div>
+        </section>
+
+        <div class="cta-banner">
+            <h2>Ready for the Sweep?</h2>
+            <p>Twenty levels. Four colours. One laser that never slows down.</p>
+            <a class="cta" href="https://apps.apple.com/us/app/color-chain-rush/id6789093132?uo=4">Download on the App Store</a>
+        </div>
+
+        <footer>
+            <div class="footer-nav">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="https://apps.apple.com/us/app/color-chain-rush/id6789093132?uo=4">App Store</a>
+            </div>
+            <p>&copy; 2026 Color Chain Rush. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
